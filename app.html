@@ -25,6 +25,8 @@
   .card p { margin: 0; font-size: 0.95rem; color: #6e6e73; }
   a { color: #007aff; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  nav.nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.9rem; margin: 0.5rem 0 1.75rem; }
+  nav.nav [aria-current="page"] { color: #8e8e93; }
   .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem 1rem; margin-top: 1.5rem; }
   .shot { margin: 0; }
   .shot img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid rgba(128,128,128,0.25); }
@@ -44,6 +46,12 @@
   </header>
 
   <div class="wrap">
+    <nav class="nav">
+      <a href="app.html" aria-current="page">Interval Timer</a>
+      <a href="index.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+
     <p>Interval Timer is built around a deep, well-labelled library of ready-made timers, so you never have to build one just to get started. Pick an activity, hit start, and let voice and bell cues call your rounds. Your data stays private on your own device and your own iCloud — no accounts, no tracking, no data collection.</p>
 
     <h2>What it does</h2>
