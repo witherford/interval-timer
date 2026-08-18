@@ -9,16 +9,29 @@ folder is still being filled in, and screenshots can be added one at a time.
 |---|---|---|
 | `01-library.png` | ✅ done | The timer library — ready-made timers grouped by activity |
 | `02-running.png` | ✅ done | A round counting down mid-session (round number + work interval) |
-| `03-combos.png` | ⬜ missing | Boxing combo callouts during a round |
 | `04-stats.png` | ✅ done | Stats screen — rounds, work time, streaks, heatmap calendar |
 | `05-live-activity.png` | ⬜ missing | Lock Screen / Dynamic Island Live Activity |
 | `06-record-mode.png` | ⬜ missing | Record Mode filming with the timer overlaid |
 
-The three missing ones need a real iPhone — they couldn't be captured in the
-Simulator (no camera for Record Mode, no practical Lock Screen for the Live
-Activity). Note that combo callouts may be audio-only in the app; if there's no
-on-screen combo element, delete that figure from `app.html` rather than
-substituting a different screen.
+Both missing ones need a real iPhone. Neither could be captured in the Simulator:
+it has no camera for Record Mode, and no practical way to reach the Lock Screen
+Live Activity. Grab them from the TestFlight build (Volume Up + Side button).
+
+### About `03-combos.png`
+
+There was a sixth planned shot for boxing combo callouts. Combos are audio-only
+in the app, so no screen shows them and the figure has been removed from
+`app.html`.
+
+If a future build does put combos on screen, restore it by adding this back to
+the `.shots` grid in `app.html`, between `02-running` and `04-stats`:
+
+```html
+<figure class="shot">
+  <img src="screenshots/03-combos.png" alt="Boxing combo callouts displayed during a round." loading="lazy" width="1206" height="2622">
+  <figcaption>Guided boxing combos</figcaption>
+</figure>
+```
 
 ## Specs
 
