@@ -12,7 +12,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6; margin: 0; color: #1c1c1e; background: #fff;
   }
-  @media (prefers-color-scheme: dark) { body { color: #e5e5ea; background: #1c1c1e; } a { color: #6cb4ff; } .card { background: #2c2c2e !important; } .card p { color: #aeaeb2 !important; } }
+  @media (prefers-color-scheme: dark) { body { color: #e5e5ea; background: #1c1c1e; } a { color: #6cb4ff; } .card { background: #2c2c2e !important; } .card p, .shot figcaption { color: #aeaeb2 !important; } }
   .wrap { max-width: 760px; margin: 0 auto; padding: 1.25rem; }
   header { text-align: center; padding: 3.5rem 1.25rem 2rem; background: linear-gradient(160deg, #ff5f3f 0%, #ff9f0a 100%); color: #fff; }
   header h1 { font-size: 2.4rem; margin: 0 0 0.5rem; }
@@ -25,6 +25,12 @@
   .card p { margin: 0; font-size: 0.95rem; color: #6e6e73; }
   a { color: #007aff; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  nav.nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.9rem; margin: 0.5rem 0 1.75rem; }
+  nav.nav [aria-current="page"] { color: #8e8e93; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem 1rem; margin-top: 1.5rem; }
+  .shot { margin: 0; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid rgba(128,128,128,0.25); }
+  .shot figcaption { font-size: 0.85rem; color: #6e6e73; margin-top: 0.6rem; text-align: center; }
   .note { font-size: 0.85rem; color: #8e8e93; margin-top: 2.5rem; }
   footer { text-align:center; font-size: 0.85rem; color: #8e8e93; border-top: 1px solid rgba(128,128,128,0.25); padding: 1.5rem; margin-top: 2.5rem; }
 </style>
@@ -37,6 +43,12 @@
   </header>
 
   <div class="wrap">
+    <nav class="nav">
+      <a href="app.html" aria-current="page">Interval Timer</a>
+      <a href="index.html">Privacy Policy</a>
+      <a href="support.html">Support</a>
+    </nav>
+
     <p>Interval Timer is built around a deep, well-labelled library of ready-made timers, so you never have to build one just to get started. Pick an activity, hit start, and let voice and bell cues call your rounds. Your data stays private on your own device and your own iCloud — no accounts, no tracking, no data collection.</p>
 
     <h2>What it does</h2>
@@ -52,6 +64,30 @@
       <div class="card"><h3>Hands-free &amp; Health</h3><p>Tap, shake or Siri to control a round with gloves on, and log completed sessions to Apple Health.</p></div>
     </div>
 
+    <h2>See it in action</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/01-library.png" alt="The Interval Timer library, showing ready-made timers grouped by activity." loading="lazy" width="1206" height="2622">
+        <figcaption>A library, not a blank screen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/02-running.png" alt="A boxing round counting down, with the round number and work interval on screen." loading="lazy" width="780" height="1696">
+        <figcaption>Rounds called out loud</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/04-stats.png" alt="Statistics screen with rounds, work time, streaks and a heatmap calendar." loading="lazy" width="1206" height="2622">
+        <figcaption>Stats, streaks &amp; achievements</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/05-live-activity.png" alt="The timer countdown shown on the Lock Screen and in the Dynamic Island." loading="lazy" width="1290" height="2796">
+        <figcaption>Live Activity on the Lock Screen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/06-record-mode.png" alt="Record Mode filming a training session with the timer overlaid on the video." loading="lazy" width="1290" height="2796">
+        <figcaption>Record Mode</figcaption>
+      </figure>
+    </div>
+
     <p class="note">Interval Timer keeps everything on your device and your own iCloud. See our <a href="index.html">Privacy Policy</a> for details.</p>
   </div>
 
@@ -60,5 +96,17 @@
     <a href="index.html">Privacy Policy</a> ·
     <a href="support.html">Support</a>
   </footer>
+
+  <script>
+    // Drop any figure whose screenshot isn't present yet, so the gallery shows only
+    // the shots that exist rather than gaps or broken-image icons. The grid reflows
+    // around what's left, which makes the page safe to publish at any point while
+    // screenshots/ is still being filled in. Once every file exists this does nothing.
+    document.querySelectorAll('.shot img').forEach(function (img) {
+      function drop() { var fig = img.closest('.shot'); if (fig) fig.remove(); }
+      img.addEventListener('error', drop);
+      if (img.complete && img.naturalWidth === 0) drop();
+    });
+  </script>
 </body>
 </html>

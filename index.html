@@ -16,11 +16,21 @@
   h2 { font-size: 1.25rem; margin-top: 2rem; }
   .updated { color: #8e8e93; font-size: 0.9rem; margin-top: 0; }
   a { color: #007aff; }
+  nav.nav { display: flex; gap: 1.25rem; flex-wrap: wrap; font-size: 0.9rem; margin-bottom: 2.25rem; }
+  nav.nav a { text-decoration: none; }
+  nav.nav a:hover { text-decoration: underline; }
+  nav.nav [aria-current="page"] { color: #8e8e93; }
   ul { padding-left: 1.3rem; }
   footer { margin-top: 3rem; font-size: 0.85rem; color: #8e8e93; border-top: 1px solid rgba(128,128,128,0.25); padding-top: 1rem; }
 </style>
 </head>
 <body>
+  <nav class="nav">
+    <a href="app.html">Interval Timer</a>
+    <a href="index.html" aria-current="page">Privacy Policy</a>
+    <a href="support.html">Support</a>
+  </nav>
+
   <h1>Privacy Policy</h1>
   <p class="updated">Interval Timer · Last updated 11 July 2026</p>
 
@@ -76,7 +86,8 @@
   <p>Questions about privacy? Email <a href="mailto:witherford.m@gmail.com">witherford.m@gmail.com</a>.</p>
 
   <footer>
-    © 2026 Matthew Witherford. Interval Timer. ·
+    © 2026 Matthew Witherford. ·
+    <a href="app.html">Interval Timer</a> ·
     <a href="support.html">Support</a>
   </footer>
 </body>
