@@ -12,7 +12,7 @@
     font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     line-height: 1.6; margin: 0; color: #1c1c1e; background: #fff;
   }
-  @media (prefers-color-scheme: dark) { body { color: #e5e5ea; background: #1c1c1e; } a { color: #6cb4ff; } .card { background: #2c2c2e !important; } .card p { color: #aeaeb2 !important; } }
+  @media (prefers-color-scheme: dark) { body { color: #e5e5ea; background: #1c1c1e; } a { color: #6cb4ff; } .card { background: #2c2c2e !important; } .card p, .shot figcaption { color: #aeaeb2 !important; } }
   .wrap { max-width: 760px; margin: 0 auto; padding: 1.25rem; }
   header { text-align: center; padding: 3.5rem 1.25rem 2rem; background: linear-gradient(160deg, #ff5f3f 0%, #ff9f0a 100%); color: #fff; }
   header h1 { font-size: 2.4rem; margin: 0 0 0.5rem; }
@@ -25,6 +25,13 @@
   .card p { margin: 0; font-size: 0.95rem; color: #6e6e73; }
   a { color: #007aff; text-decoration: none; }
   a:hover { text-decoration: underline; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1.5rem 1rem; margin-top: 1.5rem; }
+  .shot { margin: 0; }
+  .shot img { width: 100%; height: auto; display: block; border-radius: 18px; border: 1px solid rgba(128,128,128,0.25); }
+  .shot .ph { display: none; aspect-ratio: 9 / 19.5; border-radius: 18px; border: 2px dashed rgba(128,128,128,0.4);
+              align-items: center; justify-content: center; padding: 0.75rem; text-align: center; font-size: 0.78rem; color: #8e8e93; }
+  .shot.missing .ph { display: flex; }
+  .shot figcaption { font-size: 0.85rem; color: #6e6e73; margin-top: 0.6rem; text-align: center; }
   .note { font-size: 0.85rem; color: #8e8e93; margin-top: 2.5rem; }
   footer { text-align:center; font-size: 0.85rem; color: #8e8e93; border-top: 1px solid rgba(128,128,128,0.25); padding: 1.5rem; margin-top: 2.5rem; }
 </style>
@@ -52,6 +59,40 @@
       <div class="card"><h3>Hands-free &amp; Health</h3><p>Tap, shake or Siri to control a round with gloves on, and log completed sessions to Apple Health.</p></div>
     </div>
 
+    <h2>See it in action</h2>
+    <div class="shots">
+      <figure class="shot">
+        <img src="screenshots/01-library.png" alt="The Interval Timer library, showing ready-made timers grouped by activity." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>01-library.png</div>
+        <figcaption>A library, not a blank screen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/02-running.png" alt="A boxing round counting down, with the round number and work interval on screen." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>02-running.png</div>
+        <figcaption>Rounds called out loud</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/03-combos.png" alt="Boxing combo callouts displayed during a round." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>03-combos.png</div>
+        <figcaption>Guided boxing combos</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/04-stats.png" alt="Statistics screen with rounds, work time, streaks and a heatmap calendar." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>04-stats.png</div>
+        <figcaption>Stats, streaks &amp; achievements</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/05-live-activity.png" alt="The timer countdown shown on the Lock Screen and in the Dynamic Island." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>05-live-activity.png</div>
+        <figcaption>Live Activity on the Lock Screen</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="screenshots/06-record-mode.png" alt="Record Mode filming a training session with the timer overlaid on the video." loading="lazy" width="1290" height="2796">
+        <div class="ph">screenshots/<br>06-record-mode.png</div>
+        <figcaption>Record Mode</figcaption>
+      </figure>
+    </div>
+
     <p class="note">Interval Timer keeps everything on your device and your own iCloud. See our <a href="index.html">Privacy Policy</a> for details.</p>
   </div>
 
@@ -60,5 +101,15 @@
     <a href="index.html">Privacy Policy</a> ·
     <a href="support.html">Support</a>
   </footer>
+
+  <script>
+    // Until the real PNGs are dropped into screenshots/, show a labelled placeholder
+    // instead of a broken-image icon. Self-clearing: once a file exists, this does nothing.
+    document.querySelectorAll('.shot img').forEach(function (img) {
+      function fail() { img.closest('.shot').classList.add('missing'); img.remove(); }
+      img.addEventListener('error', fail);
+      if (img.complete && img.naturalWidth === 0) fail();
+    });
+  </script>
 </body>
 </html>
