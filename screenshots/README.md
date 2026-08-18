@@ -1,17 +1,24 @@
 # Marketing site screenshots
 
-`app.html` expects six PNGs in this folder. Until a file exists, the page shows a
-dashed placeholder with the filename instead of a broken-image icon — so it is safe
-to deploy before these are added, and safe to add them one at a time.
+`app.html` expects six PNGs in this folder. **A file that isn't here is dropped from
+the page entirely** — its figure is removed and the grid reflows around what's left.
+Nothing is shown in its place, so the page is safe to publish at any point while this
+folder is still being filled in, and screenshots can be added one at a time.
 
-| File | What it should show |
-|---|---|
-| `01-library.png` | The timer library — ready-made timers grouped by activity |
-| `02-running.png` | A round counting down mid-session (round number + work interval) |
-| `03-combos.png` | Boxing combo callouts during a round |
-| `04-stats.png` | Stats screen — rounds, work time, streaks, heatmap calendar |
-| `05-live-activity.png` | Lock Screen / Dynamic Island Live Activity |
-| `06-record-mode.png` | Record Mode filming with the timer overlaid |
+| File | Status | What it should show |
+|---|---|---|
+| `01-library.png` | ✅ done | The timer library — ready-made timers grouped by activity |
+| `02-running.png` | ✅ done | A round counting down mid-session (round number + work interval) |
+| `03-combos.png` | ⬜ missing | Boxing combo callouts during a round |
+| `04-stats.png` | ✅ done | Stats screen — rounds, work time, streaks, heatmap calendar |
+| `05-live-activity.png` | ⬜ missing | Lock Screen / Dynamic Island Live Activity |
+| `06-record-mode.png` | ⬜ missing | Record Mode filming with the timer overlaid |
+
+The three missing ones need a real iPhone — they couldn't be captured in the
+Simulator (no camera for Record Mode, no practical Lock Screen for the Live
+Activity). Note that combo callouts may be audio-only in the app; if there's no
+on-screen combo element, delete that figure from `app.html` rather than
+substituting a different screen.
 
 ## Specs
 
